@@ -34,7 +34,14 @@ Bila tidak ada modul lain yang memuatnya, cantumkan `AdeMS\Dapur\Email\ConfigPro
 ## Pengaturan
 
 Buat `config/autoload/email.local.php` di folder inti. Akhiran `.local.php` membuat file ini tidak masuk Git,
-dan memang harus begitu, karena isinya memuat kata sandi email:
+dan memang harus begitu, karena isinya memuat kata sandi email. Contoh lengkap dengan penjelasan ada di
+`config/email.local.php.dist`:
+
+```bash
+cp vendor/adems/dapur-email/config/email.local.php.dist config/autoload/email.local.php
+```
+
+Isinya:
 
 ```php
 <?php
