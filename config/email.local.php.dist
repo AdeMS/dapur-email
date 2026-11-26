@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * Contoh pengaturan Email Dapur AdeMS.
+ *
+ * Salin ke folder inti Dapur (atau ke config/autoload website tertentu):
+ *
+ *     cp vendor/adems/dapur-email/config/email.local.php.dist config/autoload/email.local.php
+ *
+ * File *.local.php diabaikan Git, dan memang harus begitu karena file ini memuat kata sandi email.
+ * Batasi izinnya seperti database.local.php: hanya pemilik dan grup web server yang boleh membaca (mis. chmod 640).
+ * Tanpa file ini 'cara' bernilai 'mati': tidak ada email yang dikirim.
+ * Sesudah mengubah file ini, hapus cache konfigurasi: composer clear-config-cache
+ * Periksa hasilnya (tanpa menampilkan kata sandi): vendor/bin/dapur-email info
+ */
+
+declare(strict_types=1);
+
+return [
+    'email' => [
+        // Cara kirim:
+        // 'smtp' = kirim sungguhan lewat server SMTP;
+        // 'file' = tulis sebagai berkas .eml ke folder (untuk uji di komputer sendiri);
+        // 'mati' = tidak mengirim apa pun (bawaan).
+        // 'cara' => 'smtp',
+
+        // Server SMTP. Pakai server email yang berhak mengirim untuk domain Anda (biasanya server email hosting),
+        // agar email tidak ditolak aturan SPF/DKIM/DMARC.
+        // 'smtp' => [
+        //     'host'     => 'mail.contoh.com',
+        //     'port'     => 587,                    // bawaan 587, atau 465 bila enkripsi 'ssl'
+        //     'user'     => 'noreply@contoh.com',
+        //     'sandi'    => 'kata-sandi-akun-email',
+        //     'enkripsi' => 'tls',                  // 'tls' (STARTTLS, port 587) | 'ssl' (port 465) | 'tidak'
+        // ],
+
+        // Pengirim yang tampil di email (wajib untuk cara 'smtp' dan 'file').
+        // 'pengirim' => [
+        //     'alamat' => 'noreply@contoh.com',
+        //     'nama'   => 'Dapur AdeMS',          // bawaan 'Dapur AdeMS'
+        // ],
+
+        // Folder tujuan untuk cara 'file'. Bawaan: <inti>/data/email
+        // 'folder' => '/path/ke/data/email',
+    ],
+];
