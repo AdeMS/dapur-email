@@ -100,6 +100,15 @@ vendor/bin/dapur-email uji <alamat>    # mengirim email uji ke alamat itu
 Setelah mengubah pengaturan, hapus cache konfigurasi lebih dulu (`php dapur clear-config-cache`), lalu jalankan
 `uji` untuk memastikan email benar-benar sampai. Dengan paket multi-website, tambahkan `--website=<domain>`.
 
+## Pemeriksaan server
+
+Dengan [adems/dapur-database](https://github.com/AdeMS/dapur-database) 1.3 dan Dapur AdeMS 2.15, perintah
+`php dapur periksa` ikut memeriksa Email: pengaturan `'email'` sah dan lengkap untuk caranya, kata sandi SMTP tidak
+dikirim tanpa enkripsi ke server lain, dan folder cara `file` bisa ditulis web server. Email mati bukan kesalahan.
+Pemeriksaan ini tidak menghubungi server SMTP; untuk mencoba kirim, pakai `vendor/bin/dapur-email uji <alamat>`.
+
+Mulai 1.1 paket ini membutuhkan `adems/dapur-database` ^1.3 (hanya untuk pemeriksaan, tanpa tabel).
+
 ## Memakai email di modul lain
 
 Ambil dua layanan dari container:
