@@ -18,6 +18,7 @@ final class ConfigProvider
     public function __invoke(): array
     {
         return [
+            'dapur'        => ['periksa' => [PemeriksaanEmail::class]],
             'dependencies' => [
                 'factories' => array_fill_keys([
                     Pengaturan::class,
