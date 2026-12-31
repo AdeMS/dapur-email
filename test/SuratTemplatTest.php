@@ -50,7 +50,17 @@ final class SuratTemplatTest extends TestCase
         self::assertFalse($renderer->panggilan[1][1]['layout']);
         self::assertSame('[user::undangan]', $renderer->panggilan[1][1]['content']);
         self::assertSame('Undangan', $renderer->panggilan[1][1]['subjek']);
+        self::assertSame('Dapur AdeMS', $renderer->panggilan[1][1]['namaWebsite'], 'Tanpa judul website, kepala email memakai nama bawaan.');
         self::assertFalse($renderer->panggilan[2][1]['layout']);
         self::assertSame('https://contoh.com/x', $renderer->panggilan[2][1]['tautan']);
+
+
+        // Judul website ditulis di kepala email; nama dari template pemanggil tetap menang.
+        $renderer->panggilan = [];
+        (new SuratTemplat($renderer, 'Toko Contoh'))->buat('user::undangan', [], 'budi@contoh.com', 'Undangan');
+        self::assertSame('Toko Contoh', $renderer->panggilan[1][1]['namaWebsite']);
+        $renderer->panggilan = [];
+        (new SuratTemplat($renderer, 'Toko Contoh'))->buat('user::undangan', ['namaWebsite' => 'Nama Lain'], 'budi@contoh.com', 'Undangan');
+        self::assertSame('Nama Lain', $renderer->panggilan[1][1]['namaWebsite']);
     }
 }
