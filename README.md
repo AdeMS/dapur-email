@@ -59,7 +59,7 @@ return [
         ],
         'pengirim' => [
             'alamat' => 'noreply@contoh.com',
-            'nama'   => 'Dapur AdeMS',
+            'nama'   => 'Toko Contoh',   // boleh dihapus: bawaannya judul website
         ],
     ],
 ];
@@ -89,6 +89,13 @@ ini cocok di komputer sendiri; di server, folder itu harus bisa ditulis web serv
 
 Dengan [adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite), setiap website bisa memakai
 pengirim atau server SMTP sendiri lewat `config/autoload/email.local.php` miliknya.
+
+### Nama website di email
+
+Kepala email (tulisan besar di bagian atas) memakai **judul website** yang mengirimnya (`'website' => ['judul']`), jadi
+email dari website yang berbeda di instalasi multi-website tampil dengan namanya masing-masing. Nama pengirim (yang
+tampil di daftar kotak masuk) juga memakai judul website, kecuali `'pengirim' => ['nama']` diatur sendiri: nama yang
+diatur itu berlaku untuk semua website yang memakai pengaturan tersebut.
 
 ## Perintah
 
