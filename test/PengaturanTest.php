@@ -75,4 +75,11 @@ final class PengaturanTest extends TestCase
 
         new Pengaturan(['smtp' => ['enkripsi' => 'starttls']]);
     }
+
+    public function testNamaPengirimMengikutiJudulWebsite(): void
+    {
+        self::assertSame('Dapur AdeMS', (new Pengaturan([]))->namaPengirim);
+        self::assertSame('Toko Contoh', (new Pengaturan([], 'Toko Contoh'))->namaPengirim);
+        self::assertSame('Admin Toko', (new Pengaturan(['pengirim' => ['nama' => 'Admin Toko']], 'Toko Contoh'))->namaPengirim, 'Nama yang diatur sendiri tetap dipakai.');
+    }
 }
