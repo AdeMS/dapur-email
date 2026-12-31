@@ -14,11 +14,21 @@ final class PabrikLayanan
     public function __invoke(ContainerInterface $c, string $nama): object
     {
         return match ($nama) {
-            Pengaturan::class => new Pengaturan(self::config($c)),
+            Pengaturan::class => new Pengaturan(self::config($c), self::namaWebsite($c)),
             PengirimEmail::class => self::pengirim($c->get(Pengaturan::class)),
-            SuratTemplat::class => new SuratTemplat($c->get(TemplateRendererInterface::class)),
+            SuratTemplat::class => new SuratTemplat($c->get(TemplateRendererInterface::class), self::namaWebsite($c) ?: 'Dapur AdeMS'),
             default => throw new RuntimeException("Layanan email tidak dikenal: {$nama}"),
         };
+    }
+
+    /** Judul website yang sedang berjalan ('website' => ['judul']); kosong bila tidak diatur. */
+    private static function namaWebsite(ContainerInterface $c): string
+    {
+        $config  = $c->has('config') ? $c->get('config') : [];
+        $website = is_array($config['website'] ?? null) ? $config['website'] : [];
+        $judul   = $website['judul'] ?? null;
+
+        return is_string($judul) ? trim($judul) : '';
     }
 
     public static function pengirim(Pengaturan $pengaturan): PengirimEmail
