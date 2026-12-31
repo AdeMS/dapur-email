@@ -37,7 +37,7 @@ return [
         // Pengirim yang tampil di email (wajib untuk cara 'smtp' dan 'file').
         // 'pengirim' => [
         //     'alamat' => 'noreply@contoh.com',
-        //     'nama'   => 'Dapur AdeMS',          // bawaan 'Dapur AdeMS'
+        //     'nama'   => 'Dapur AdeMS',          // bawaan: judul website
         // ],
 
         // Folder tujuan untuk cara 'file'. Bawaan: <inti>/data/email
