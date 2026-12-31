@@ -38,8 +38,12 @@ final class Pengaturan
     /** Folder tujuan untuk cara 'file'. */
     public readonly string $folder;
 
-    /** @param array<string, mixed> $config */
-    public function __construct(array $config)
+    /**
+     * @param array<string, mixed> $config
+     * @param string $namaWebsite judul website yang mengirim; dipakai sebagai nama pengirim bila 'pengirim' => ['nama']
+     *        tidak diatur
+     */
+    public function __construct(array $config, string $namaWebsite = '')
     {
         $cara = $config['cara'] ?? self::MATI;
         if (! in_array($cara, [self::SMTP, self::FILE, self::MATI], true)) {
@@ -60,7 +64,7 @@ final class Pengaturan
         $this->sandi          = is_string($smtp['sandi'] ?? null) ? $smtp['sandi'] : '';
         $this->enkripsi       = $enkripsi;
         $this->alamatPengirim = self::teks($pengirim['alamat'] ?? '');
-        $this->namaPengirim   = self::teks($pengirim['nama'] ?? 'Dapur AdeMS');
+        $this->namaPengirim   = self::teks($pengirim['nama'] ?? '') ?: (trim($namaWebsite) ?: 'Dapur AdeMS');
         $this->folder         = self::teks($config['folder'] ?? '') ?: self::folderInti() . '/data/email';
     }
 
